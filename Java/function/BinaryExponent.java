@@ -1,0 +1,57 @@
+import java.util.Scanner;
+
+public class BinaryExponent {
+     
+    //Good
+    public static int power(int x,int y) {
+        int product=1;
+        for(int i=1;i<=y;i++){
+            product = product*x;
+        }
+        return product;
+    }
+
+   //better
+  public static int powerR(int x,int y){
+       if(y==0) return 1;
+    
+       return x*powerR(x, y-1);
+  }
+
+  //best
+  public static int powerRR(int x,int y){
+       if(y==0) return 1;
+    
+     int half = powerRR(x, y/2);
+     if(y % 2 == 0){
+        return half*half;
+     }
+     
+        return half*half*x;
+     }
+
+   
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter your x and y");
+         int  x = sc.nextInt();
+         int  y = sc.nextInt();
+
+        int pow = powerR(x,y);
+       System.out.println("by loop:"+pow);
+
+        int pow2 = powerR(x,y);
+       System.out.println("by recurrsion"+pow2);
+
+        int pow3 = powerRR(x,y);
+       System.out.println("by recurrsion"+pow3);
+
+
+
+       System.out.println((int)Math.pow(x, y));
+        sc.close();
+
+
+    }
+}

@@ -1,0 +1,25 @@
+import java.util.Scanner;
+
+public class DecimalToAnumber {
+    public static void main(String[] args) {
+        Scanner sc =new Scanner(System.in);
+        System.out.println("Enter number");
+        
+        int decimal = sc.nextInt() ;
+        int base = sc.nextInt();
+        int pow = 1;
+        int binary = 0;
+
+        while(decimal > 0){
+            int rem = decimal % 2;
+            binary  = binary + rem * pow;
+
+            pow = pow * 10;
+            decimal = decimal / 2 ;
+        }
+
+        System.out.println("Binary number is "+ binary);
+
+
+    }
+}

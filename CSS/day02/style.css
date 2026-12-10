@@ -1,0 +1,26 @@
+*{
+ margin: 10;
+ padding: 30;
+}
+
+html{
+  border-width: 1px;
+}
+
+
+.para{
+    background-color: aqua;
+    border-width: 2rem;
+    border-color: brown;
+    border-style:groove ;
+
+}
+
+/*  
+measuring unit: absoulte vs relative
+
+absoulte=fixed --> px(pixel),cm(centimeter),mm(milimeter),in(inches)
+
+relative :Responsive
+
+*/

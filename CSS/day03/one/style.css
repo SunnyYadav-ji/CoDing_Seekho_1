@@ -1,0 +1,28 @@
+.box{
+    height: 80px;
+    width: 80px;
+    border: 5px solid;
+}
+
+.box1{
+    background-color: rgb(7, 7, 187);
+    position:sticky;
+    top: 0px;
+
+    z-index: 100;
+}
+
+.box2{
+    background-color: rgb(215, 230, 16);
+    
+   
+
+box3{
+    background-color: rgb(241, 34, 206);
+}
+
+.box4{
+    background-color: rgb(39, 183, 10);
+    
+}
+

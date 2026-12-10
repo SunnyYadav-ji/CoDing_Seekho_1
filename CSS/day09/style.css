@@ -1,0 +1,49 @@
+*{
+    margin: 0%;
+    padding: 0%;
+
+}
+
+body{
+    text-align: center;
+    padding-top: 20px;
+}
+
+.container{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 40px;
+    gap: 20px;
+}
+
+.card:hover{
+    transform: scale(1.1);
+    box-shadow: 5px 5px  10px burlywood;
+}
+
+
+.card{
+    height: 270px;
+    width: 250px;
+    background-color: beige;
+    border-radius: 5px;
+    border: 1px solid black;
+
+   
+}
+
+.card img{
+    width: 250px;
+    height: 100px;
+    transition: transform 0.5 ease;
+    
+}
+
+
+.card h2{
+    margin-top: 30px;
+    font-style: italic;
+}

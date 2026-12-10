@@ -1,0 +1,47 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+
+.parent{
+     height: 400px;
+     width: 300px;
+     border: 1px solid;
+     margin: 60px auto;
+     border-radius: 20px;
+     background-color: beige;
+     text-align: center;
+}
+
+.img{
+    margin: 5px;
+    height: 150px;
+    width: 150px;
+    border: 1px solid #000;
+    border-radius: 50%;
+}
+
+h1{
+    margin: 10px;
+    color: rgb(6, 125, 83);
+}
+
+h2{
+    margin-bottom: 5px;
+ color: aqua;
+}
+
+p{
+    color: rgb(6, 16, 207);
+}
+
+.button{
+    background-color: cyan;
+    color: brown;
+}
+
+
+.parent:hover{
+    background-color: black;
+}

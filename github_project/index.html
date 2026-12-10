@@ -1,0 +1,638 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Unbroken Thread — India's Freedom Struggle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Rajdhani:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --khadi:#EDE6D3;
+    --khadi-deep:#E3D9BE;
+    --ink:#241D15;
+    --indigo:#182238;
+    --indigo-deep:#0F1626;
+    --saffron:#D9730B;
+    --ochre:#A63D2F;
+    --green:#33502E;
+    --thread:#C9A227;
+    --flag-saffron:#FF9933;
+    --flag-white:#F5F1E6;
+    --flag-green:#138808;
+    --flag-chakra:#0F1B4C;
+    --paper-line: rgba(36,29,21,0.08);
+  }
+  .tricolor-bar{
+    height:4px; width:64px; margin:0 auto;
+    background:linear-gradient(90deg, var(--flag-saffron) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-green) 66.6% 100%);
+    border-radius:0;
+  }
+  .tricolor-bar.left{ margin:0 0 20px; }
+  .tricolor-edge{
+    height:6px; width:100%;
+    background:linear-gradient(90deg, var(--flag-saffron) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-green) 66.6% 100%);
+  }
+  .avatar-photo{
+    width:52px; height:52px; border-radius:50%; overflow:hidden; position:relative;
+    margin-bottom:16px; background:#000;
+  }
+  .avatar-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    animation:kenburns 14s ease-in-out infinite alternate;
+  }
+  .avatar-photo .fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.15rem; color:#fff;
+  }
+  @keyframes kenburns{
+    0%{ transform:scale(1.0) translate(0,0); }
+    100%{ transform:scale(1.18) translate(-2%, -2%); }
+  }
+  .modal .avatar-photo-lg{
+    width:96px; height:96px; border-radius:50%; overflow:hidden; position:relative;
+    margin-bottom:18px; background:#000;
+  }
+  .modal .avatar-photo-lg img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    animation:kenburns 16s ease-in-out infinite alternate;
+  }
+  .modal .avatar-photo-lg .fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.6rem; color:#fff;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .avatar-photo img, .modal .avatar-photo-lg img{ animation:none; }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--khadi);
+    color:var(--ink);
+    font-family:'Lora', serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  h1,h2,h3{font-family:'Rajdhani', sans-serif; letter-spacing:0.02em;}
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;}
+ 
+  /* ---------- signature thread ---------- */
+  #thread-rail{
+    position:fixed;
+    left:18px; top:0; bottom:0;
+    width:3px;
+    background:rgba(36,29,21,0.12);
+    z-index:500;
+  }
+  #thread-fill{
+    position:absolute; left:0; top:0; width:100%; height:0%;
+    background:linear-gradient(180deg, var(--flag-saffron), var(--flag-white) 48%, var(--flag-green));
+    box-shadow:0 0 8px rgba(255,153,51,0.5);
+    transition:height 0.08s linear;
+  }
+  .thread-dot{
+    position:fixed; left:18px; width:13px; height:13px; border-radius:50%;
+    background:var(--khadi); border:2px solid var(--ink);
+    transform:translateX(-5px);
+    z-index:501; transition:background 0.3s, border-color 0.3s, box-shadow .3s;
+  }
+  .thread-dot::after{
+    content:""; position:absolute; inset:3px; border-radius:50%;
+    background:var(--flag-chakra); opacity:0; transition:opacity .3s;
+  }
+  .thread-dot.lit{ background:var(--flag-white); border-color:var(--flag-saffron); box-shadow:0 0 10px var(--flag-saffron);}
+  .thread-dot.lit::after{ opacity:1; }
+  @media (max-width:720px){
+    #thread-rail{left:8px;}
+    .thread-dot{left:8px;}
+  }
+ 
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(217,115,11,0.18), transparent 55%),
+      var(--indigo-deep);
+    color:var(--khadi);
+    position:relative;
+    padding:40px 24px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+    z-index:1;
+  }
+  #heroCanvas{
+    position:absolute; inset:0; width:100%; height:100%; z-index:0;
+  }
+  .hero-content{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+  @media (prefers-reduced-motion: reduce){ #heroCanvas{ display:none; } }
+  .hero-eyebrow{
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.35em; text-transform:uppercase;
+    font-size:0.72rem; color:var(--saffron); margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:'Yatra One', cursive;
+    font-size:clamp(2.6rem, 8vw, 5.4rem);
+    line-height:1.15;
+    color:var(--khadi);
+    text-shadow:0 0 40px rgba(217,115,11,0.25);
+  }
+  .hero h1 span{color:var(--saffron);}
+  .hero p{
+    max-width:620px; margin:26px auto 0; font-size:1.08rem; line-height:1.7;
+    color:rgba(237,230,211,0.78);
+  }
+  .hero-cue{
+    margin-top:56px; font-family:'Space Mono',monospace; font-size:0.72rem;
+    letter-spacing:0.25em; text-transform:uppercase; color:rgba(237,230,211,0.5);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .hero-cue .stick{width:1px; height:38px; background:linear-gradient(var(--saffron),transparent); animation:pulse-down 1.8s ease-in-out infinite;}
+  @keyframes pulse-down{0%{opacity:0.2}50%{opacity:1}100%{opacity:0.2}}
+ 
+  /* ---------- phase sections ---------- */
+  .phase{
+    position:relative;
+    padding:120px 24px 100px;
+    margin-left:34px;
+    border-top:1px solid transparent;
+  }
+  .phase::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, var(--flag-saffron) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-green) 66.6% 100%);
+    opacity:0.55;
+  }
+  @media (max-width:720px){ .phase{margin-left:20px; padding:90px 16px 70px;} }
+  .phase.dark{ background:var(--indigo); color:var(--khadi); }
+  .phase.dark .phase-narrative{ color:rgba(237,230,211,0.75); }
+  .phase.dark .card{ background:rgba(237,230,211,0.06); border-color:rgba(237,230,211,0.16); }
+  .phase.dark .card h3{color:var(--khadi);}
+  .phase.dark .card .role{color:var(--saffron);}
+ 
+  .phase-head{
+    max-width:920px; margin:0 auto 56px;
+    opacity:0; transform:translateY(28px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .phase-head.visible{opacity:1; transform:translateY(0);}
+  .phase-num{
+    font-family:'Space Mono', monospace; font-size:0.78rem; letter-spacing:0.3em;
+    color:var(--saffron); text-transform:uppercase;
+  }
+  .phase-years{ opacity:0.6; margin-left:10px; }
+  .phase-head h2{
+    font-size:clamp(1.9rem, 4.4vw, 3rem); margin:12px 0 18px; font-weight:700;
+  }
+  .phase-narrative{ max-width:680px; line-height:1.8; color:rgba(36,29,21,0.78); font-size:1.02rem;}
+ 
+  .card-grid{
+    max-width:1080px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:rgba(255,255,255,0.55);
+    border:1px solid var(--paper-line);
+    border-radius:2px;
+    padding:26px 24px 24px;
+    cursor:pointer;
+    opacity:0; transform:translateY(32px);
+    transition:opacity .7s ease, transform .7s ease, border-color .25s, box-shadow .25s;
+    position:relative;
+  }
+  .card.visible{opacity:1; transform:translateY(0);}
+  .card:hover{ box-shadow:0 14px 30px rgba(36,29,21,0.18); transform:translateY(-4px);}
+  .card .avatar{
+    width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.15rem;
+    color:#fff; margin-bottom:16px;
+  }
+  .card h3{ font-size:1.28rem; margin-bottom:4px;}
+  .card .role{ font-size:0.85rem; color:var(--ochre); font-weight:600; margin-bottom:14px;}
+  .card .slogan{
+    font-family:'Lora', serif; font-style:italic; font-size:0.95rem;
+    line-height:1.5; color:var(--ink); opacity:0.8; border-left:2px solid var(--thread);
+    padding-left:12px;
+  }
+  .card .tap-hint{
+    margin-top:16px; font-family:'Space Mono',monospace; font-size:0.68rem;
+    letter-spacing:0.15em; text-transform:uppercase; opacity:0.45;
+  }
+ 
+  /* ---------- synthesis / together section ---------- */
+  .synthesis{
+    background:var(--ink); color:var(--khadi);
+    padding:130px 24px 110px; margin-left:34px; text-align:center;
+    position:relative;
+  }
+  .synthesis::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg, var(--flag-saffron) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-green) 66.6% 100%);
+  }
+  @media (max-width:720px){ .synthesis{margin-left:20px;} }
+  .synthesis h2{ font-size:clamp(1.9rem,4.6vw,3.2rem); margin-bottom:20px;}
+  .synthesis p.lead{ max-width:660px; margin:0 auto 50px; line-height:1.8; color:rgba(237,230,211,0.75);}
+  .name-weave{
+    max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px 14px; justify-content:center;
+  }
+  .name-weave span{
+    font-family:'Space Mono',monospace; font-size:0.85rem; padding:8px 14px;
+    border:1px solid rgba(237,230,211,0.25); border-radius:20px;
+    opacity:0; transform:scale(0.85);
+    transition:opacity .5s ease, transform .5s ease, border-color .3s, background .3s;
+  }
+  .name-weave span.visible{opacity:1; transform:scale(1);}
+  .name-weave span:hover{ border-color:var(--saffron); background:rgba(217,115,11,0.12); }
+ 
+  footer{
+    background:var(--indigo-deep); color:rgba(237,230,211,0.55);
+    text-align:center; padding:36px 24px 40px; margin-left:34px;
+    font-family:'Space Mono',monospace; font-size:0.75rem; letter-spacing:0.06em;
+    border-bottom:5px solid transparent;
+    border-image:linear-gradient(90deg, var(--flag-saffron) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-green) 66.6% 100%) 1;
+  }
+  @media (max-width:720px){ footer{margin-left:20px;} }
+ 
+  /* ---------- modal ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(15,22,38,0.72);
+    backdrop-filter:blur(3px);
+    display:flex; align-items:center; justify-content:center;
+    z-index:1000; padding:24px;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .modal-backdrop.open{opacity:1; pointer-events:all;}
+  .modal{
+    background:var(--khadi); color:var(--ink); max-width:600px; width:100%;
+    max-height:86vh; overflow-y:auto;
+    border-radius:3px; padding:40px 36px 36px;
+    transform:translateY(24px) scale(0.97); transition:transform .35s ease;
+    position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,0.4);
+  }
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1);}
+  .modal-close{
+    position:absolute; top:18px; right:20px; background:none; border:none;
+    font-size:1.4rem; cursor:pointer; color:var(--ink); opacity:0.5; line-height:1;
+  }
+  .modal-close:hover{opacity:1;}
+  .modal .avatar-lg{
+    width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.4rem; color:#fff; margin-bottom:18px;
+  }
+  .modal .m-phase{ font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--saffron); margin-bottom:6px;}
+  .modal h2{font-size:1.7rem; margin-bottom:4px;}
+  .modal .m-role{ font-size:0.92rem; color:var(--ochre); font-weight:600; margin-bottom:20px;}
+  .modal .m-slogan{
+    font-family:'Yatra One', cursive; font-size:1.3rem; line-height:1.5; color:var(--indigo);
+    border-left:3px solid var(--thread); padding-left:16px; margin-bottom:24px;
+  }
+  .modal h4{
+    font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--green); margin-bottom:8px; margin-top:22px;
+  }
+  .modal p{ line-height:1.75; font-size:0.98rem; color:var(--ink); opacity:0.85;}
+ 
+  .sr-only{ position:absolute; width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+</style>
+</head>
+<body>
+ 
+<div id="thread-rail"><div id="thread-fill"></div></div>
+ 
+<header class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">15 Lives · 6 Phases · 1 Movement</div>
+    <h1>An Unbroken <span>Thread</span></h1>
+    <p>Every freedom fighter spun their own thread of struggle — some through revolt, some through words, some through silent resistance. Scroll to watch each thread join the rope that pulled a nation to freedom.</p>
+    <div class="hero-cue"><span>Scroll to begin</span><span class="stick"></span></div>
+  </div>
+</header>
+ 
+<main id="phases"></main>
+ 
+<section class="synthesis">
+  <h2>Individually, they resisted. Together, they won.</h2>
+  <p class="lead">Fifteen different roads — the soldier's mutiny, the orator's fire, the revolutionary's sacrifice, the Mahatma's silence, the general's army, the parliamentarian's promise — converged on a single midnight in August 1947. Tap any name to revisit their struggle.</p>
+  <div class="name-weave" id="nameWeave"></div>
+</section>
+ 
+<footer>
+  Built as a scrollytelling tribute · Data simplified for a student/portfolio project · Not an exhaustive historical record
+</footer>
+ 
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalContent" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div id="modalInner"></div>
+  </div>
+</div>
+ 
+<script>
+/* ============ DATA ============ */
+const phases = [
+  {
+    num:"01", years:"1806 – 1858", title:"Spark of Revolt",
+    narrative:"Long before organised parties existed, scattered uprisings and a full-blown mutiny against the East India Company showed that armed resistance was possible. This phase is remembered for raw courage against overwhelming odds.",
+    dark:false,
+    fighters:["pandey","laxmibai"]
+  },
+  {
+    num:"02", years:"1885 – 1907", title:"Awakening of Nationalism",
+    narrative:"The Indian National Congress gave the movement a platform. A new generation of orators and writers began demanding self-rule and boycotting British goods, turning grievance into organised political demand.",
+    dark:true,
+    fighters:["tilak","lajpat","pal"]
+  },
+  {
+    num:"03", years:"1907 – 1931", title:"The Revolutionary Wing",
+    narrative:"When constitutional protest felt too slow, a younger generation chose direct, armed action — accepting prison and the gallows to shock the empire into paying attention.",
+    dark:false,
+    fighters:["bhagat","azad","khudiram"]
+  },
+  {
+    num:"04", years:"1915 – 1934", title:"Satyagraha & Mass Movement",
+    narrative:"Non-violent, non-cooperation turned freedom into a movement of millions — farmers, women, students, and workers marched, boycotted, and courted arrest together for the first time.",
+    dark:true,
+    fighters:["gandhi","sarojini","patel"]
+  },
+  {
+    num:"05", years:"1938 – 1945", title:"The Armed Alternative",
+    narrative:"While mass satyagraha continued, another current believed liberation needed an army of its own — raised abroad, and resistance rooted deep in India's own hill tribes.",
+    dark:false,
+    fighters:["bose","gaidinliu"]
+  },
+  {
+    num:"06", years:"1942 – 1947", title:"Quit India & the Final Push",
+    narrative:"\"Do or Die.\" The final phase fused every earlier thread — mass defiance, political negotiation, and the promise of a republic — into independence at midnight, 15 August 1947.",
+    dark:true,
+    fighters:["nehru","azadmaulana"]
+  }
+];
+ 
+const F = {
+  pandey:{ name:"Mangal Pandey", role:"Sepoy, 34th Bengal Native Infantry", init:"MP", color:"#A63D2F",
+    slogan:"Maro Firangi Ko — Strike the foreigner",
+    struggle:"A soldier in the Company's own army, he refused to use cartridges rumoured to be greased with animal fat, and attacked his officers in Barrackpore in March 1857. His execution became the spark that lit the wider revolt of 1857 across northern India.",
+    vision:"He believed a soldier's first loyalty was to his faith and his land, not to a foreign company — a belief that turned personal defiance into the opening act of India's first war of independence." },
+  laxmibai:{ name:"Rani Lakshmibai", role:"Queen of Jhansi", init:"RL", color:"#A63D2F",
+    slogan:"Main apni Jhansi nahi doongi — I will not give up my Jhansi",
+    struggle:"When the British annexed Jhansi under the Doctrine of Lapse after her husband's death, she refused to surrender her kingdom. She trained her own army, fought British forces in open battle, and died on the battlefield at Gwalior in 1858.",
+    vision:"For her, sovereignty was not negotiable — she saw the defence of her kingdom as a defence of every Indian ruler's right to self-determination against colonial annexation." },
+  tilak:{ name:"Bal Gangadhar Tilak", role:"Nationalist leader, journalist", init:"BT", color:"#D9730B",
+    slogan:"Swaraj is my birthright, and I shall have it",
+    struggle:"Through his newspapers Kesari and Mahratta, he turned regional festivals into platforms for political awakening and openly demanded self-rule, for which he was tried for sedition and exiled to Mandalay for six years.",
+    vision:"He believed freedom had to be demanded, not requested — that self-government was a natural right of Indians, not a favour to be granted by the British Crown." },
+  lajpat:{ name:"Lala Lajpat Rai", role:"'Punjab Kesari' — Lion of Punjab", init:"LR", color:"#D9730B",
+    slogan:"The blows struck at me will be the last nails in the coffin of British rule",
+    struggle:"A fierce advocate of Swadeshi and self-reliance, he co-founded institutions for Indian education and finance, and was fatally injured while leading a peaceful protest against the Simon Commission in 1928.",
+    vision:"He saw economic self-reliance — Indian-owned banks, schools, and industry — as the foundation on which political independence would eventually be built." },
+  pal:{ name:"Bipin Chandra Pal", role:"Orator, 'Lal-Bal-Pal' trio", init:"BP", color:"#D9730B",
+    slogan:"Swadeshi is the only remedy for India's poverty",
+    struggle:"One of the most powerful public speakers of the Swadeshi movement, he championed boycotting British goods and building indigenous industry, spreading nationalist ideas through fiery public lectures across Bengal.",
+    vision:"He argued that true freedom required Indians to first free their minds from dependence on British goods, education, and institutions." },
+  bhagat:{ name:"Bhagat Singh", role:"Revolutionary", init:"BS", color:"#1C2B47",
+    slogan:"Inquilab Zindabad — Long Live the Revolution",
+    struggle:"A committed revolutionary who threw a non-lethal bomb in the Central Legislative Assembly to protest repressive laws, he courted arrest deliberately to use his trial as a public platform, and was executed at age 23 in 1931.",
+    vision:"He envisioned freedom not just from British rule but from all exploitation — his idea of Swaraj included economic and social justice for workers and peasants, not political independence alone." },
+  azad:{ name:"Chandrashekhar Azad", role:"Revolutionary leader", init:"CA", color:"#1C2B47",
+    slogan:"Dushman ki goliyon ka hum samna karenge, Azad hi rahein hain, Azad hi rahenge",
+    struggle:"He reorganised the Hindustan Socialist Republican Association after early revolutionary setbacks, mentored younger revolutionaries including Bhagat Singh, and vowed he would never be captured alive — a vow he kept when surrounded by police in 1931.",
+    vision:"He believed an armed, disciplined revolutionary organisation was necessary to force the British out, and that dying free was preferable to living under foreign rule." },
+  khudiram:{ name:"Khudiram Bose", role:"Revolutionary", init:"KB", color:"#1C2B47",
+    slogan:"Vande Mataram",
+    struggle:"At just 18, he attempted to assassinate an unpopular British magistrate in Muzaffarpur in 1908. The attempt failed and killed two others by mistake; he was captured, tried, and became the youngest Indian executed for revolutionary activity.",
+    vision:"Even as a teenager, he believed that fear had to be met with fearlessness — that the empire's authority rested on Indians' willingness to obey, and that willingness had to be broken." },
+  gandhi:{ name:"Mahatma Gandhi", role:"Leader of the Satyagraha movement", init:"MG", color:"#33502E",
+    slogan:"Do or Die",
+    struggle:"He led the Salt March to Dandi in 1930 in defiance of the salt tax, and the Quit India Movement in 1942, championing non-violent civil disobedience as a weapon capable of moving millions without a single shot fired.",
+    vision:"He believed true freedom (Swaraj) meant not just political independence but moral self-rule — a society built on truth, non-violence, and self-sufficient villages." },
+  sarojini:{ name:"Sarojini Naidu", role:"'Nightingale of India', poet & orator", init:"SN", color:"#33502E",
+    slogan:"When there is oppression, the only self-respecting thing is to rise and say this shall cease today",
+    struggle:"A celebrated poet who became the first Indian woman President of the Indian National Congress, she led the Dandi Salt March after Gandhi's arrest and mobilised women's participation in the freedom movement on an unprecedented scale.",
+    vision:"She believed women's active leadership was essential to a truly free India, and used poetry and public speech alike to awaken national pride." },
+  patel:{ name:"Vallabhbhai Patel", role:"'Iron Man of India', organiser", init:"VP", color:"#33502E",
+    slogan:"Manpower, wealth, and intelligence, all are given by Him — offer them at the feet of the Motherland",
+    struggle:"He organised the Bardoli Satyagraha of farmers against unfair tax hikes, earning the title 'Sardar', and later became the chief architect of integrating over 500 princely states into a unified independent India.",
+    vision:"He believed unity was as important as independence itself — that a free India would only survive as a single, integrated nation rather than a patchwork of fiefdoms." },
+  bose:{ name:"Subhas Chandra Bose", role:"Founder, Indian National Army (Azad Hind Fauj)", init:"SB", color:"#D9730B",
+    slogan:"Give me blood, and I will give you freedom",
+    struggle:"After breaking with the Congress leadership over strategy, he escaped house arrest, travelled to Germany and then Japan, and raised the Indian National Army to fight British forces directly, believing negotiation alone would never end colonial rule.",
+    vision:"He believed India's freedom had to be won by force if necessary, and worked to build an armed, disciplined national force to fight for full and immediate independence." },
+  gaidinliu:{ name:"Rani Gaidinliu", role:"Naga spiritual & political leader", init:"RG", color:"#D9730B",
+    slogan:"We will not bow before the foreign flag",
+    struggle:"At just 16, she led the Heraka movement among the Naga people against British rule and forced tax collection, was imprisoned for over a decade, and continued resisting colonial administration from within jail.",
+    vision:"She believed indigenous communities had as much right to self-rule and cultural dignity as any other part of India, and refused to separate that fight from the larger independence movement." },
+  nehru:{ name:"Jawaharlal Nehru", role:"First Prime Minister of independent India", init:"JN", color:"#1C2B47",
+    slogan:"At the stroke of the midnight hour, India will awake to life and freedom",
+    struggle:"A close associate of Gandhi and repeated prisoner of the British, he led the Congress through the Quit India years and negotiated the final transfer of power, becoming independent India's first Prime Minister on 15 August 1947.",
+    vision:"He envisioned a modern, secular, industrially self-reliant India — a democratic republic that balanced ancient civilisation with scientific progress." },
+  azadmaulana:{ name:"Maulana Abul Kalam Azad", role:"Scholar, first Education Minister", init:"AA", color:"#1C2B47",
+    slogan:"India's freedom must belong equally to every Indian, of every faith",
+    struggle:"A scholar and journalist who became one of the youngest Congress presidents, he was a fierce voice against the partition of India along religious lines and worked throughout the freedom struggle to keep Hindus and Muslims united in one movement.",
+    vision:"He believed India's diversity of faiths was its strength, not a reason for division, and devoted independent India's early education policy to building a shared national identity." }
+};
+ 
+/* ============ BUILD PHASE SECTIONS ============ */
+const main = document.getElementById('phases');
+const weave = document.getElementById('nameWeave');
+ 
+phases.forEach((ph, idx) => {
+  const sec = document.createElement('section');
+  sec.className = 'phase' + (ph.dark ? ' dark' : '');
+  sec.id = 'phase-' + ph.num;
+ 
+  const head = document.createElement('div');
+  head.className = 'phase-head';
+  head.innerHTML = `
+    <div class="phase-num">Phase ${ph.num}<span class="phase-years">· ${ph.years}</span></div>
+    <h2>${ph.title}</h2>
+    <div class="tricolor-bar left"></div>
+    <p class="phase-narrative">${ph.narrative}</p>
+  `;
+  sec.appendChild(head);
+ 
+  const grid = document.createElement('div');
+  grid.className = 'card-grid';
+  ph.fighters.forEach(fid => {
+    const f = F[fid];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.setAttribute('aria-label', 'View the struggle of ' + f.name);
+    card.innerHTML = `
+      <div class="avatar-photo" style="background:${f.color}">
+        <img src="images/${fid}.jpg" alt="${f.name}" loading="lazy" onerror="this.style.display='none'">
+        <div class="fallback">${f.init}</div>
+      </div>
+      <h3>${f.name}</h3>
+      <div class="role">${f.role}</div>
+      <div class="slogan">"${f.slogan}"</div>
+      <div class="tap-hint">Tap to read their story →</div>
+    `;
+    card.addEventListener('click', () => openModal(fid, ph));
+    card.addEventListener('keypress', (e) => { if(e.key === 'Enter') openModal(fid, ph); });
+    grid.appendChild(card);
+ 
+    // weave chip
+    const chip = document.createElement('span');
+    chip.textContent = f.name;
+    chip.addEventListener('click', () => openModal(fid, ph));
+    weave.appendChild(chip);
+  });
+  sec.appendChild(grid);
+  main.appendChild(sec);
+ 
+  // thread dot marker
+  const dot = document.createElement('div');
+  dot.className = 'thread-dot';
+  dot.dataset.target = 'phase-' + ph.num;
+  document.body.appendChild(dot);
+});
+ 
+/* ============ MODAL ============ */
+const backdrop = document.getElementById('modalBackdrop');
+const modalInner = document.getElementById('modalInner');
+ 
+function openModal(fid, ph){
+  const f = F[fid];
+  modalInner.innerHTML = `
+    <div class="avatar-photo-lg" style="background:${f.color}">
+      <img src="images/${fid}.jpg" alt="${f.name}" onerror="this.style.display='none'">
+      <div class="fallback">${f.init}</div>
+    </div>
+    <div class="m-phase">Phase ${ph.num} · ${ph.title}</div>
+    <h2>${f.name}</h2>
+    <div class="m-role">${f.role}</div>
+    <div class="m-slogan">"${f.slogan}"</div>
+    <h4>Their Struggle</h4>
+    <p>${f.struggle}</p>
+    <h4>Their Vision for the Nation</h4>
+    <p>${f.vision}</p>
+  `;
+  backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+ 
+/* ============ SCROLL REVEALS ============ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+ 
+document.querySelectorAll('.phase-head, .card, .name-weave span').forEach(el => revealObserver.observe(el));
+ 
+/* ============ THREAD PROGRESS + DOTS ============ */
+const threadFill = document.getElementById('thread-fill');
+const dots = document.querySelectorAll('.thread-dot');
+ 
+function positionDots(){
+  dots.forEach(dot => {
+    const target = document.getElementById(dot.dataset.target);
+    if(target){
+      const rect = target.getBoundingClientRect();
+      const top = rect.top + window.scrollY + 40;
+      dot.style.top = top + 'px';
+    }
+  });
+}
+ 
+function updateThread(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+  threadFill.style.height = pct + '%';
+ 
+  const fillBottom = scrollTop + (pct/100) * 0; // placeholder not used
+  const railTop = window.scrollY;
+  dots.forEach(dot => {
+    const dotTop = parseFloat(dot.style.top || 0);
+    if(scrollTop + 60 >= dotTop){
+      dot.classList.add('lit');
+    } else {
+      dot.classList.remove('lit');
+    }
+  });
+}
+ 
+window.addEventListener('load', () => { positionDots(); updateThread(); });
+window.addEventListener('resize', () => { positionDots(); updateThread(); });
+window.addEventListener('scroll', updateThread, { passive:true });
+ 
+/* ============ HERO PARTICLE ANIMATION ============ */
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion) return;
+  const canvas = document.getElementById('heroCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+ 
+  const N = 110;
+  const particles = [];
+  for(let i = 0; i < N; i++){
+    const angle = (i / N) * Math.PI * 2;
+    particles.push({
+      baseAngle: angle,
+      radiusX: 0.34 + Math.sin(i*0.6)*0.06,
+      radiusY: 0.22 + Math.cos(i*0.5)*0.05,
+      speed: 0.15 + (i % 5) * 0.02,
+      size: 1.1 + Math.random()*1.7
+    });
+  }
+  const colors = ['#FF9933','#F5F1E6','#138808'];
+  let t = 0;
+ 
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx = W/2, cy = H*0.42;
+    for(let i = 0; i < particles.length; i++){
+      const p = particles[i];
+      const a = p.baseAngle + t * p.speed * 0.01;
+      const x = cx + Math.cos(a) * (W * p.radiusX);
+      const y = cy + Math.sin(a) * (H * p.radiusY);
+      ctx.beginPath();
+      ctx.arc(x, y, p.size, 0, Math.PI*2);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.globalAlpha = 0.35 + 0.35 * Math.sin(a*2 + t*0.02);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    t += 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
+ 

@@ -1,0 +1,22 @@
+body{
+    background-color: rgb(238, 241, 244);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.box{
+    height: 100px;
+    width: 100px;
+    border: 2px dotted red;
+    background-color: whitesmoke;
+    display: inline-block;
+}
+
+.link{
+    height: 1px;
+    width: 1px;
+    border: 2px solid  rgb(19, 222, 134);
+}
+
+.hi{
+    display: inline-block;
+}

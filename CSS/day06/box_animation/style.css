@@ -1,0 +1,58 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+@keyframes hero{
+    /*this is use when we have to do animation for one position to other position
+    /* from{
+        top:0px;
+        left:0px;
+    }
+    to{
+        top: 500px;
+        left: 500px;
+    } */
+
+
+    0%{
+        top: 0px;
+        left: 0px;
+    }
+    20%{
+        top: 0px;
+        left: 400px;
+    }
+
+    40%{
+        top: 100px;
+        left: 600px;
+    }
+
+    60%{
+        top: 600px;
+        left: 250px;
+    }
+
+    80%{
+        top: 500px;
+        left: 0px;
+    }
+
+    100%{
+        top: 0px;
+        left: 0px;
+    }
+
+
+}
+
+.box{
+    height: 30px;
+    width: 30px;
+    background-color:black ;
+    border: 2px;
+    position: relative;
+    animation-name: hero ;
+    animation-duration: 3s;
+    animation-iteration-count: 5 ;
+}
