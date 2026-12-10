@@ -1,0 +1,35 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing:border-box;
+}
+
+body{
+    
+    background-color: cornflowerblue;
+}
+
+#parent{
+height: 330px;
+width: 200px;
+margin: 30%;
+padding: 30px 8px 30px 8px;
+background-color: antiquewhite;
+border: 2px solid black;
+border-radius: 15px;
+
+}
+
+#child{
+    display:flex;
+    justify-content:first baseline;
+    align-items: center;
+}
+
+
+button{
+padding: 10px 30px;
+margin: 20px;
+color:whitesmoke;
+background-color: blue;
+}

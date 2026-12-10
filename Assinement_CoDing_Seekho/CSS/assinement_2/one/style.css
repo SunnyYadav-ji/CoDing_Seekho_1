@@ -1,0 +1,29 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+
+
+body{
+  margin: 250px;
+}
+Form{
+
+
+     height:250px;
+     width: 250px;
+     background-color: antiquewhite;
+     border: 2px #000;
+     border-radius:6px ;
+     
+
+     text-align: center;
+
+}
+
+
+.parent{
+padding: 80px;
+flex-direction: column;  
+} 

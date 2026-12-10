@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+}
+
+.parent {
+    width: 250px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Login heading */
+.Login {
+    background: linear-gradient(to right, #4d5bd5, #b44bc5);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.Login h1 {
+    font-size: 24px;
+}
+
+/* Input section */
+.info {
+    padding: 20px 20px 10px;
+}
+
+.info input[type="email"],
+.info input[type="password"] {
+    width: 100%;
+    height: 35px;
+    margin-bottom: 12px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+
+.info input:focus {
+    border-color: #6b5bd6;
+}
+
+/* Signup/options section */
+.Sinup {
+    padding: 0 20px 20px;
+}
+
+.Sinup p {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.Sinup a {
+    color: #5b5bd6;
+    text-decoration: none;
+}
+
+.Sinup a:hover {
+    text-decoration: underline;
+}
+
+.Sinup button {
+    width: 100%;
+    height: 35px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(to right, #4d5bd5, #b44bc5);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.Sinup button:hover {
+    opacity: 0.9;
+}
