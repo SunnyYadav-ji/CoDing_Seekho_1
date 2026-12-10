@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+        <input type="text" name="name" placeholder="Enter your name"><br><br>
+        <input type="text" name="email"  placeholder="Enter your email"><br><br>
+        <input type="text"  name="password" placeholder="Enter your password"><br><br>
+        <button id="btn">submit</button>
+    </form>
+
+        <script>
+            let btn = document.getElementById('btn');
+            btn.addEventListener('click',(e)=>{
+                e.preventDefault();
+                console.log('button clicked');
+            })
+        </script>
+</body>
+</html>
